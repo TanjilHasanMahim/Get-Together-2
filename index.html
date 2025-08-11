@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're Invited! 🎉</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light gray background */
+            background: linear-gradient(135deg, #fce38a, #f38181); /* Bright gradient background */
+        }
+        .card {
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .countdown-segment {
+            background-color: #ffffff;
+            color: #3b82f6; /* Blue text */
+            border-radius: 0.75rem;
+            padding: 0.5rem 0;
+            width: 5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 text-gray-800">
+
+    <!-- Main Container -->
+    <div class="max-w-md w-full bg-white card p-8 my-8 text-center">
+
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-2">You're Invited! 🎉</h1>
+            <p class="text-lg text-gray-600">A special get-together for our friends</p>
+        </div>
+
+        <!-- Countdown Timer Section -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-gray-700">Party Starts In...</h2>
+            <div id="countdown" class="flex justify-center items-center space-x-4 font-bold text-3xl md:text-4xl text-blue-500">
+                <div class="countdown-segment">
+                    <div id="days" class="text-3xl md:text-4xl">00</div>
+                    <span class="text-sm font-normal text-gray-500">Days</span>
+                </div>
+                <div class="countdown-segment">
+                    <div id="hours" class="text-3xl md:text-4xl">00</div>
+                    <span class="text-sm font-normal text-gray-500">Hours</span>
+                </div>
+                <div class="countdown-segment">
+                    <div id="minutes" class="text-3xl md:text-4xl">00</div>
+                    <span class="text-sm font-normal text-gray-500">Minutes</span>
+                </div>
+                <div class="countdown-segment">
+                    <div id="seconds" class="text-3xl md:text-4xl">00</div>
+                    <span class="text-sm font-normal text-gray-500">Seconds</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Details -->
+        <div class="space-y-6">
+            <!-- Party Date -->
+            <div class="text-left bg-gray-100 p-4 rounded-xl shadow-inner">
+                <h3 class="text-xl font-semibold text-gray-700 mb-1">📅 Date</h3>
+                <p class="text-lg text-gray-600">Wednesday, August 13, 2025</p>
+            </div>
+
+            <!-- Venue -->
+            <div class="text-left bg-gray-100 p-4 rounded-xl shadow-inner">
+                <h3 class="text-xl font-semibold text-gray-700 mb-1">📍 Venue</h3>
+                <p class="text-lg text-gray-600">Secret Test</p>
+            </div>
+
+            <!-- Schedule -->
+            <div class="text-left bg-gray-100 p-4 rounded-xl shadow-inner">
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">⏳ Schedule</h3>
+                <ul class="list-none space-y-2">
+                    <li class="flex items-start">
+                        <span class="text-blue-500 font-bold mr-2">3 PM - 4 PM:</span>
+                        <p class="text-gray-600">Arrival and welcome</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 font-bold mr-2">4 PM - 5 PM:</span>
+                        <p class="text-gray-600">Chill time</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 font-bold mr-2">6 PM:</span>
+                        <p class="text-gray-600">Time to say goodbye</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Map Link -->
+            <a href="https://maps.app.goo.gl/weKSRBgRPHE3vMh66" target="_blank" class="block w-full">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75 w-full">
+                    View on Map
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript for the Countdown Timer -->
+    <script>
+        // Set the date for the party
+        const partyDate = new Date("2025-08-13T15:00:00").getTime(); // Set to 3 PM on August 13, 2025
+
+        // Update the countdown every second
+        const interval = setInterval(function() {
+            // Get the current date and time
+            const now = new Date().getTime();
+
+            // Find the distance between now and the party date
+            const distance = partyDate - now;
+
+            // Calculate days, hours, minutes, and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the elements
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+
+            // If the countdown is finished, show a message
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById("countdown").innerHTML = "The party has started!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
+
+</body>
+</html>
